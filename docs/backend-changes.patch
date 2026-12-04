@@ -1,0 +1,72 @@
+diff --git a/core-flow/pom.xml b/core-flow/pom.xml
+index 9cbfce7..08b361f 100644
+--- a/core-flow/pom.xml
++++ b/core-flow/pom.xml
+@@ -23,6 +23,13 @@
+             <artifactId>core-flow-domain</artifactId>
+         </dependency>
+ 
++        <!-- JSON parsing for the structure -> SQL renderer.
++             Version is managed by spring-boot-starter-parent (2.9.9.3). -->
++        <dependency>
++            <groupId>com.fasterxml.jackson.core</groupId>
++            <artifactId>jackson-databind</artifactId>
++        </dependency>
++
+     </dependencies>
+ 
+     <build>
+diff --git a/core-flow/src/main/java/com/horsecoder/common/whuTalent/core/flow/Run/code/FlowCodeRun.java b/core-flow/src/main/java/com/horsecoder/common/whuTalent/core/flow/Run/code/FlowCodeRun.java
+index 0ebc7d4..d703be2 100644
+--- a/core-flow/src/main/java/com/horsecoder/common/whuTalent/core/flow/Run/code/FlowCodeRun.java
++++ b/core-flow/src/main/java/com/horsecoder/common/whuTalent/core/flow/Run/code/FlowCodeRun.java
+@@ -8,7 +8,7 @@ import java.lang.String;
+ 
+ 
+ /**
+- * 运行
++ * Run
+  * @com.horsecoder.common.whuTalent.dataTesting.core/FLOW_RUN
+  * <p>
+  * Author: horsecoder
+@@ -18,24 +18,29 @@ import java.lang.String;
+ public class FlowCodeRun {
+ 
+     /**
+-     * 运行
++     * Run
+      * FLOW_CODE_RUN
+      *
+-     * @param structure 结构
+-     * @result result 结果
++     * <p>Input {@code structure} is the JSON envelope sent by rsi-data-platform:
++     * <pre>{"structure": &lt;StructurePayload&gt;, "slots": {name: value}}</pre>
++     * It is turned into a deterministic SQL string by {@link ScholarSqlRenderer},
++     * so the output can be byte-identical to the gold SQL of the Scholar set.
++     *
++     * @param structure request envelope (structure + slots)
++     * @result result rendered SQL, or an "[ERROR] ..." explanation
+      */
+     @Flow("FLOW_CODE_RUN")
+     public void flowCodeRun(
+             String structure
+     ) {
+-        // 初始化流程出参
+-        String result = null;
+-        // TODO：开始流程
+-
+-
+-
+-
+-        // 结束流程
++        // init flow output
++        String result;
++        try {
++            result = ScholarSqlRenderer.renderEnvelope(structure);
++        } catch (Exception e) {
++            result = "[ERROR] " + e.getClass().getSimpleName() + ": " + e.getMessage();
++        }
++        // finish flow
+         FlowEngine.instance().register("result", result);
+ 
+     }
