@@ -1,0 +1,30 @@
+{
+  "id":"@com.horsecoder.common.whuTalent.flowTesting.core/FLOW_RETRIEVE",
+  "name":"FLOW_RETRIEVE",
+  "type":"flow",
+  "title":"检索skills",
+  "params":[
+    { "title":"结构", "name":"structure", "type":"String", "notnull":true }
+  ],
+  "results":[
+    { "title":"运行结果", "name":"skills", "type":"List(String)", "notnull":true }
+  ],
+  "nodes":[
+    {
+      "id":"FLOW_NODE_RETRIEVE",
+      "type":"event",
+      "title":"检索skills",
+      "reference":"FLOW_CODE_RETRIEVE",
+      "params":[
+        { "title":"结构", "name":"structure", "type":"String", "notnull":true }
+      ],
+      "results":[
+        { "title":"运行结果", "name":"skills", "type":"List(String)", "notnull":true }
+      ]
+    }
+  ],
+  "routes":[
+    { "source":"start", "target":"FLOW_NODE_RETRIEVE", "condition":"true" },
+    { "source":"FLOW_NODE_RETRIEVE", "target":"end", "condition":"true" }
+  ]
+}
