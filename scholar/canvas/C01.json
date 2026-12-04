@@ -1,0 +1,109 @@
+{
+  "id": "C01",
+  "distinct": true,
+  "question": "machine networks for one shot learning",
+  "notes": "单表。问句整体是论文标题，只查 PAPER，TITLE 精确匹配。基线误判为关键词检索并 JOIN 到 VENUE。",
+  "elements": [
+    {
+      "id": "@com.horsecoder.scholar/PAPER",
+      "name": "论文",
+      "type": "model",
+      "color": "#95de64",
+      "x": 800,
+      "y": 60,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPER",
+            "query": {
+              "distinct": true
+            },
+            "model": {
+              "module": "scholar",
+              "modelTitle": "论文",
+              "name": "PAPER",
+              "id": "@com.horsecoder.scholar/PAPER",
+              "pk": [
+                "PAPERID"
+              ],
+              "fields": [
+                {
+                  "notes": "PAPER.TITLE",
+                  "name": "TITLE",
+                  "length": "200",
+                  "type": "String",
+                  "fieldTitle": "TITLE",
+                  "filterTypes": [
+                    "equal",
+                    "in"
+                  ],
+                  "filter": {
+                    "op": "=",
+                    "slot": "title0",
+                    "kind": "string"
+                  }
+                },
+                {
+                  "notes": "PAPER.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "output": true
+                }
+              ],
+              "order": "PAPERID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/PAPER",
+              "modelId": "@com.horsecoder.scholar/PAPER",
+              "isCollapse": false,
+              "x": 800,
+              "y": 60
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "PAPER.TITLE",
+                  "name": "TITLE",
+                  "length": "200",
+                  "type": "String",
+                  "fieldTitle": "TITLE",
+                  "filterTypes": [
+                    "equal",
+                    "in"
+                  ],
+                  "filter": {
+                    "op": "=",
+                    "slot": "title0",
+                    "kind": "string"
+                  }
+                }
+              },
+              {
+                "field": {
+                  "notes": "PAPER.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "output": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    }
+  ],
+  "links": []
+}

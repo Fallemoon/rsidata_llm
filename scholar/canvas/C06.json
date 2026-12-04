@@ -1,0 +1,443 @@
+{
+  "id": "C06",
+  "distinct": true,
+  "question": "datasets used for evaluating semantic parsing",
+  "notes": "4 节点链 DATASET—PAPERDATASET—PAPERKEYPHRASE—KEYPHRASE。真正的失败点是槽位（值应去掉 evaluating），不是结构。",
+  "elements": [
+    {
+      "id": "@com.horsecoder.scholar/DATASET",
+      "name": "数据集",
+      "type": "model",
+      "color": "#95de64",
+      "x": 800,
+      "y": 60,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/DATASET",
+            "query": {
+              "distinct": true
+            },
+            "model": {
+              "module": "scholar",
+              "modelTitle": "数据集",
+              "name": "DATASET",
+              "id": "@com.horsecoder.scholar/DATASET",
+              "pk": [
+                "DATASETID"
+              ],
+              "fields": [
+                {
+                  "notes": "DATASET.DATASETID",
+                  "name": "DATASETID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "DATASETID",
+                  "output": true
+                }
+              ],
+              "order": "DATASETID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/DATASET",
+              "modelId": "@com.horsecoder.scholar/DATASET",
+              "isCollapse": false,
+              "x": 800,
+              "y": 60
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "DATASET.DATASETID",
+                  "name": "DATASETID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "DATASETID",
+                  "output": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/PAPERDATASET",
+      "name": "论文数据集",
+      "type": "model",
+      "color": "#5cdbd3",
+      "x": 800,
+      "y": 230,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPERDATASET",
+            "query": {},
+            "model": {
+              "module": "scholar",
+              "modelTitle": "论文数据集",
+              "name": "PAPERDATASET",
+              "id": "@com.horsecoder.scholar/PAPERDATASET",
+              "pk": [
+                "PAPERID"
+              ],
+              "fields": [
+                {
+                  "notes": "PAPERDATASET.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "pk": true
+                }
+              ],
+              "order": "PAPERID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/PAPERDATASET",
+              "modelId": "@com.horsecoder.scholar/PAPERDATASET",
+              "isCollapse": false,
+              "x": 800,
+              "y": 230
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "PAPERDATASET.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+      "name": "论文关键词",
+      "type": "model",
+      "color": "#ffa940",
+      "x": 800,
+      "y": 400,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+            "query": {},
+            "model": {
+              "module": "scholar",
+              "modelTitle": "论文关键词",
+              "name": "PAPERKEYPHRASE",
+              "id": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+              "pk": [
+                "PAPERID"
+              ],
+              "fields": [
+                {
+                  "notes": "PAPERKEYPHRASE.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "pk": true
+                }
+              ],
+              "order": "PAPERID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+              "modelId": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+              "isCollapse": false,
+              "x": 800,
+              "y": 400
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "PAPERKEYPHRASE.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/KEYPHRASE",
+      "name": "关键词",
+      "type": "model",
+      "color": "#36cfc9",
+      "x": 800,
+      "y": 570,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/KEYPHRASE",
+            "query": {},
+            "model": {
+              "module": "scholar",
+              "modelTitle": "关键词",
+              "name": "KEYPHRASE",
+              "id": "@com.horsecoder.scholar/KEYPHRASE",
+              "pk": [
+                "KEYPHRASEID"
+              ],
+              "fields": [
+                {
+                  "notes": "KEYPHRASE.KEYPHRASENAME",
+                  "name": "KEYPHRASENAME",
+                  "length": "200",
+                  "type": "String",
+                  "fieldTitle": "KEYPHRASENAME",
+                  "filterTypes": [
+                    "equal",
+                    "in"
+                  ],
+                  "filter": {
+                    "op": "=",
+                    "slot": "keyphrasename0",
+                    "kind": "string"
+                  }
+                },
+                {
+                  "notes": "KEYPHRASE.KEYPHRASEID",
+                  "name": "KEYPHRASEID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "KEYPHRASEID",
+                  "pk": true
+                }
+              ],
+              "order": "KEYPHRASEID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/KEYPHRASE",
+              "modelId": "@com.horsecoder.scholar/KEYPHRASE",
+              "isCollapse": false,
+              "x": 800,
+              "y": 570
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "KEYPHRASE.KEYPHRASENAME",
+                  "name": "KEYPHRASENAME",
+                  "length": "200",
+                  "type": "String",
+                  "fieldTitle": "KEYPHRASENAME",
+                  "filterTypes": [
+                    "equal",
+                    "in"
+                  ],
+                  "filter": {
+                    "op": "=",
+                    "slot": "keyphrasename0",
+                    "kind": "string"
+                  }
+                }
+              },
+              {
+                "field": {
+                  "notes": "KEYPHRASE.KEYPHRASEID",
+                  "name": "KEYPHRASEID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "KEYPHRASEID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "@com.horsecoder.scholar/PAPERDATASET$DATASET$DATASETID2$DATASETID",
+      "name": "论文数据集关联数据集",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 915,
+          "y": 340
+        },
+        {
+          "x": 915,
+          "y": 60
+        }
+      ],
+      "fromElementId": "@com.horsecoder.scholar/PAPERDATASET",
+      "toElementId": "@com.horsecoder.scholar/DATASET",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPERDATASET$DATASET$DATASETID2$DATASETID",
+            "relation": {
+              "relationType": "MANY2ONE",
+              "modelMainKey": [
+                "DATASETID"
+              ],
+              "relationName": "PAPERDATASET_DATASET_DATASETID",
+              "modelMainId": "@com.horsecoder.scholar/PAPERDATASET",
+              "modelRelatedKey": [
+                "DATASETID"
+              ],
+              "modelRelatedId": "@com.horsecoder.scholar/DATASET",
+              "relationTitle": "论文数据集的DATASETID关联数据集的DATASETID",
+              "id": "@com.horsecoder.scholar/PAPERDATASET$DATASET$DATASETID2$DATASETID"
+            },
+            "link": {
+              "id": "@com.horsecoder.scholar/PAPERDATASET$DATASET$DATASETID2$DATASETID",
+              "relationId": "@com.horsecoder.scholar/PAPERDATASET$DATASET$DATASETID2$DATASETID",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$PAPERDATASET$PAPERID2$PAPERID",
+      "name": "论文关键词关联论文数据集",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 915,
+          "y": 510
+        },
+        {
+          "x": 915,
+          "y": 230
+        }
+      ],
+      "fromElementId": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+      "toElementId": "@com.horsecoder.scholar/PAPERDATASET",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$PAPERDATASET$PAPERID2$PAPERID",
+            "relation": {
+              "relationType": "MANY2ONE",
+              "modelMainKey": [
+                "PAPERID"
+              ],
+              "relationName": "PAPERKEYPHRASE_PAPERDATASET_PAPERID",
+              "modelMainId": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+              "modelRelatedKey": [
+                "PAPERID"
+              ],
+              "modelRelatedId": "@com.horsecoder.scholar/PAPERDATASET",
+              "relationTitle": "论文关键词的PAPERID关联论文数据集的PAPERID",
+              "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$PAPERDATASET$PAPERID2$PAPERID"
+            },
+            "link": {
+              "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$PAPERDATASET$PAPERID2$PAPERID",
+              "relationId": "@com.horsecoder.scholar/PAPERKEYPHRASE$PAPERDATASET$PAPERID2$PAPERID",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$KEYPHRASE$KEYPHRASEID2$KEYPHRASEID",
+      "name": "论文关键词关联关键词",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 915,
+          "y": 510
+        },
+        {
+          "x": 915,
+          "y": 570
+        }
+      ],
+      "fromElementId": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+      "toElementId": "@com.horsecoder.scholar/KEYPHRASE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$KEYPHRASE$KEYPHRASEID2$KEYPHRASEID",
+            "relation": {
+              "relationType": "MANY2ONE",
+              "modelMainKey": [
+                "KEYPHRASEID"
+              ],
+              "relationName": "PAPERKEYPHRASE_KEYPHRASE_KEYPHRASEID",
+              "modelMainId": "@com.horsecoder.scholar/PAPERKEYPHRASE",
+              "modelRelatedKey": [
+                "KEYPHRASEID"
+              ],
+              "modelRelatedId": "@com.horsecoder.scholar/KEYPHRASE",
+              "relationTitle": "论文关键词的KEYPHRASEID关联关键词的KEYPHRASEID",
+              "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$KEYPHRASE$KEYPHRASEID2$KEYPHRASEID"
+            },
+            "link": {
+              "id": "@com.horsecoder.scholar/PAPERKEYPHRASE$KEYPHRASE$KEYPHRASEID2$KEYPHRASEID",
+              "relationId": "@com.horsecoder.scholar/PAPERKEYPHRASE$KEYPHRASE$KEYPHRASEID2$KEYPHRASEID",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    }
+  ]
+}

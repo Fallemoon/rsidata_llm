@@ -1,0 +1,58 @@
+{
+  "caseId": "C09",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "AUTHOR",
+      "WRITES",
+      "PAPERKEYPHRASE",
+      "KEYPHRASE"
+    ],
+    "select": [
+      {
+        "func": "COUNT",
+        "field": "WRITES.PAPERID",
+        "distinct": true
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "AUTHOR.AUTHORNAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "authorname0"
+        }
+      },
+      {
+        "type": "compare",
+        "field": "KEYPHRASE.KEYPHRASENAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "keyphrasename0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "WRITES.AUTHORID",
+        "right": "AUTHOR.AUTHORID"
+      },
+      {
+        "type": "join",
+        "left": "WRITES.PAPERID",
+        "right": "PAPERKEYPHRASE.PAPERID"
+      },
+      {
+        "type": "join",
+        "left": "PAPERKEYPHRASE.KEYPHRASEID",
+        "right": "KEYPHRASE.KEYPHRASEID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "How many Learning Algorithm papers has Luke S Zettlemoyer written ?",
+  "notes": "4 节点链 AUTHOR—WRITES—PAPERKEYPHRASE—KEYPHRASE，COUNT DISTINCT。『Learning Algorithm』是关键词，必须走链——基线把它丢了。"
+}

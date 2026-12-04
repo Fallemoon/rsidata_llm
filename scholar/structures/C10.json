@@ -1,0 +1,51 @@
+{
+  "caseId": "C10",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "JOURNAL",
+      "PAPER",
+      "PAPERKEYPHRASE"
+    ],
+    "select": [
+      {
+        "func": "COUNT",
+        "field": "PAPER.PAPERID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "JOURNAL.JOURNALNAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "journalname0"
+        }
+      },
+      {
+        "type": "compare",
+        "field": "PAPER.YEAR",
+        "op": "=",
+        "value": {
+          "kind": "number",
+          "slot": "year0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "PAPER.JOURNALID",
+        "right": "JOURNAL.JOURNALID"
+      },
+      {
+        "type": "join",
+        "left": "PAPER.PAPERID",
+        "right": "PAPERKEYPHRASE.PAPERID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "How many articles were published in the Cell journal in 2015 ?",
+  "notes": "3 节点链 JOURNAL—PAPER—PAPERKEYPHRASE，两个过滤（期刊名 + 年份）。JOURNAL 表是基线候选里没有的，属结构性不可达。"
+}

@@ -1,0 +1,7 @@
+{
+  "caseId": "C06",
+  "notes": "槽位绑定。不属于结构编排：结构里只声明 slot 名，值在这里。",
+  "slots": {
+    "keyphrasename0": "semantic parsing"
+  }
+}

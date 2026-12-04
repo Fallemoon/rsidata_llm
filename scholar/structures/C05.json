@@ -1,0 +1,44 @@
+{
+  "caseId": "C05",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "AUTHOR",
+      "WRITES",
+      "PAPER"
+    ],
+    "select": [
+      {
+        "field": "PAPER.PAPERID"
+      },
+      {
+        "field": "PAPER.YEAR"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "AUTHOR.AUTHORNAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "authorname0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "WRITES.AUTHORID",
+        "right": "AUTHOR.AUTHORID"
+      },
+      {
+        "type": "join",
+        "left": "WRITES.PAPERID",
+        "right": "PAPER.PAPERID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "list papers published by balakrishnan prabhakaran",
+  "notes": "和 C03 完全同一条链、同一个过滤，差别只在输出两列且不排序。模板不可见类。"
+}

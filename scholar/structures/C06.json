@@ -1,0 +1,47 @@
+{
+  "caseId": "C06",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "DATASET",
+      "PAPERDATASET",
+      "PAPERKEYPHRASE",
+      "KEYPHRASE"
+    ],
+    "select": [
+      {
+        "field": "DATASET.DATASETID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "KEYPHRASE.KEYPHRASENAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "keyphrasename0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "PAPERDATASET.DATASETID",
+        "right": "DATASET.DATASETID"
+      },
+      {
+        "type": "join",
+        "left": "PAPERKEYPHRASE.PAPERID",
+        "right": "PAPERDATASET.PAPERID"
+      },
+      {
+        "type": "join",
+        "left": "PAPERKEYPHRASE.KEYPHRASEID",
+        "right": "KEYPHRASE.KEYPHRASEID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "datasets used for evaluating semantic parsing",
+  "notes": "4 节点链 DATASET—PAPERDATASET—PAPERKEYPHRASE—KEYPHRASE。真正的失败点是槽位（值应去掉 evaluating），不是结构。"
+}

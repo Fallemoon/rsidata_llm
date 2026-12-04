@@ -1,0 +1,7 @@
+{
+  "caseId": "C03",
+  "notes": "槽位绑定。不属于结构编排：结构里只声明 slot 名，值在这里。",
+  "slots": {
+    "authorname0": "oren etzioni"
+  }
+}

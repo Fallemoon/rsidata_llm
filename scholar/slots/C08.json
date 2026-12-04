@@ -1,0 +1,8 @@
+{
+  "caseId": "C08",
+  "notes": "槽位绑定。不属于结构编排：结构里只声明 slot 名，值在这里。",
+  "slots": {
+    "venuename0": "EMNLP",
+    "year0": "2010"
+  }
+}

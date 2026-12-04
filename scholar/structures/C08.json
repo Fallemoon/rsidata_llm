@@ -1,0 +1,64 @@
+{
+  "caseId": "C08",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "VENUE",
+      "PAPER",
+      "CITE"
+    ],
+    "select": [
+      {
+        "field": "CITE.CITEDPAPERID"
+      },
+      {
+        "func": "COUNT",
+        "field": "CITE.CITEDPAPERID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "VENUE.VENUENAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "venuename0"
+        }
+      },
+      {
+        "type": "compare",
+        "field": "PAPER.YEAR",
+        "op": "=",
+        "value": {
+          "kind": "number",
+          "slot": "year0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "VENUE.VENUEID",
+        "right": "PAPER.VENUEID"
+      },
+      {
+        "type": "join",
+        "left": "PAPER.PAPERID",
+        "right": "CITE.CITEDPAPERID"
+      }
+    ],
+    "groupBy": [
+      "CITE.CITEDPAPERID"
+    ],
+    "orderBy": [
+      {
+        "expr": {
+          "func": "COUNT",
+          "field": "CITE.CITEDPAPERID"
+        },
+        "dir": "DESC"
+      }
+    ]
+  },
+  "question": "most cited EMNLP 2010 papers",
+  "notes": "3 节点链 VENUE—PAPER—CITE，两个过滤 + 同一列兼任输出/聚合/分组/排序。『most cited』= GROUP BY + ORDER BY COUNT DESC。"
+}

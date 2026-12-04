@@ -1,0 +1,48 @@
+{
+  "caseId": "C07",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "AUTHOR",
+      "WRITES",
+      "PAPER",
+      "CITE"
+    ],
+    "select": [
+      {
+        "func": "COUNT",
+        "field": "CITE.CITEDPAPERID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "AUTHOR.AUTHORNAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "authorname0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "WRITES.AUTHORID",
+        "right": "AUTHOR.AUTHORID"
+      },
+      {
+        "type": "join",
+        "left": "WRITES.PAPERID",
+        "right": "PAPER.PAPERID"
+      },
+      {
+        "type": "join",
+        "left": "PAPER.PAPERID",
+        "right": "CITE.CITEDPAPERID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "how many citations does noah a smith have ?",
+  "notes": "4 节点链 AUTHOR—WRITES—PAPER—CITE，计数 CITE.CITEDPAPERID。失败点是槽位（noah a smith 不能只剩 smith）。"
+}

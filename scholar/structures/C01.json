@@ -1,0 +1,29 @@
+{
+  "caseId": "C01",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "PAPER"
+    ],
+    "select": [
+      {
+        "field": "PAPER.PAPERID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "PAPER.TITLE",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "title0"
+        }
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "machine networks for one shot learning",
+  "notes": "单表。问句整体是论文标题，只查 PAPER，TITLE 精确匹配。基线误判为关键词检索并 JOIN 到 VENUE。"
+}

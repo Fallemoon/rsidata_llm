@@ -1,0 +1,41 @@
+{
+  "caseId": "C04",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "KEYPHRASE",
+      "PAPERKEYPHRASE",
+      "PAPER"
+    ],
+    "select": [
+      {
+        "field": "PAPER.PAPERID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "KEYPHRASE.KEYPHRASENAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "keyphrasename0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "PAPERKEYPHRASE.KEYPHRASEID",
+        "right": "KEYPHRASE.KEYPHRASEID"
+      },
+      {
+        "type": "join",
+        "left": "PAPER.PAPERID",
+        "right": "PAPERKEYPHRASE.PAPERID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "What is the paper about semantic image segmentation ?",
+  "notes": "3 节点链 KEYPHRASE—PAPERKEYPHRASE—PAPER，和 C03 拓扑相同、只换表。基线多加了 YEAR 列和 ORDER BY。"
+}

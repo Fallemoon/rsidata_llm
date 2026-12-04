@@ -1,0 +1,46 @@
+{
+  "caseId": "C03",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "AUTHOR",
+      "WRITES",
+      "PAPER"
+    ],
+    "select": [
+      {
+        "field": "WRITES.PAPERID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "AUTHOR.AUTHORNAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "authorname0"
+        }
+      },
+      {
+        "type": "join",
+        "left": "WRITES.AUTHORID",
+        "right": "AUTHOR.AUTHORID"
+      },
+      {
+        "type": "join",
+        "left": "WRITES.PAPERID",
+        "right": "PAPER.PAPERID"
+      }
+    ],
+    "groupBy": [],
+    "orderBy": [
+      {
+        "field": "PAPER.YEAR",
+        "dir": "DESC"
+      }
+    ]
+  },
+  "question": "most recent papers by oren etzioni",
+  "notes": "3 节点链 AUTHOR—WRITES—PAPER；『most recent』= ORDER BY YEAR DESC（对比 C11 的 MIN 子查询）。输出在中间的 WRITES。"
+}

@@ -1,0 +1,427 @@
+{
+  "usage": {
+    "prompt_tokens": 309441,
+    "completion_tokens": 5731
+  },
+  "rows": [
+    {
+      "case": "C01",
+      "question": "machine networks for one shot learning",
+      "A_sql": "SELECT PAPERalias0.TITLE FROM PAPER PAPERalias0 WHERE LOWER(PAPERalias0.TITLE) LIKE TRIM(\" %networks for one shot learning% \") ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT PAPERalias0.PAPERID FROM PAPER AS PAPERalias0 WHERE PAPERalias0.TITLE = \" Matching Networks for One Shot Learning \" ;",
+      "B_slots": {
+        "title0": "Matching Networks for One Shot Learning"
+      },
+      "B": {
+        "skeleton": true,
+        "values": false,
+        "exact": false
+      },
+      "C_sid": "C01",
+      "C_sql": "SELECT DISTINCT PAPERalias0.PAPERID FROM PAPER AS PAPERalias0 WHERE PAPERalias0.TITLE = \" machine networks for one shot learning \" ;",
+      "C_slots": {
+        "title0": "machine networks for one shot learning"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C01",
+      "D_sql": "SELECT DISTINCT PAPERalias0.PAPERID FROM PAPER AS PAPERalias0 WHERE PAPERalias0.TITLE = \" Matching Networks for One Shot Learning \" ;",
+      "D_slots": {
+        "title0": "Matching Networks for One Shot Learning"
+      },
+      "D": {
+        "skeleton": true,
+        "values": false,
+        "exact": false
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C02",
+      "question": "What venues are for Neuroscience ?",
+      "A_sql": "SELECT DISTINCT VENUEalias0.VENUENAME FROM KEYPHRASE KEYPHRASEalias0 , PAPER PAPERalias0 , PAPERKEYPHRASE PAPERKEYPHRASEalias0 , VENUE VENUEalias0 WHERE KEYPHRASEalias0.KEYPHRASEID = PAPERKEYPHRASEalias0.KEYPHRASEID AND KEYPHRASEalias0.KEYPHRASENAME = \" Neuroscience \" AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID AND PAPERalias0.VENUEID = VENUEalias0.VENUEID ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT VENUEalias0.VENUEID FROM VENUE AS VENUEalias0 WHERE VENUEalias0.VENUENAME = \" Neuroscience \" ;",
+      "B_slots": {
+        "venuename0": "Neuroscience"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C02",
+      "C_sql": "SELECT DISTINCT VENUEalias0.VENUEID FROM VENUE AS VENUEalias0 WHERE VENUEalias0.VENUENAME = \" Neuroscience \" ;",
+      "C_slots": {
+        "venuename0": "Neuroscience"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C02",
+      "D_sql": "SELECT DISTINCT VENUEalias0.VENUEID FROM VENUE AS VENUEalias0 WHERE VENUEalias0.VENUENAME = \" Neuroscience \" ;",
+      "D_slots": {
+        "venuename0": "Neuroscience"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C03",
+      "question": "most recent papers by oren etzioni",
+      "A_sql": "SELECT PAPERalias0.TITLE, PAPERalias0.YEAR FROM AUTHOR AUTHORalias0 , PAPER PAPERalias0 , WRITES WRITESalias0 WHERE AUTHORalias0.AUTHORID = WRITESalias0.AUTHORID AND AUTHORalias0.AUTHORNAME = \" oren etzioni \" AND PAPERalias0.PAPERID = WRITESalias0.PAPERID ORDER BY PAPERalias0.YEAR DESC ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT WRITESalias0.PAPERID FROM AUTHOR AS AUTHORalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" oren etzioni \" AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ORDER BY PAPERalias0.YEAR DESC ;",
+      "B_slots": {
+        "authorname0": "oren etzioni"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C03",
+      "C_sql": "SELECT DISTINCT WRITESalias0.PAPERID FROM AUTHOR AS AUTHORalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" oren etzioni \" AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ORDER BY PAPERalias0.YEAR DESC ;",
+      "C_slots": {
+        "authorname0": "oren etzioni"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C03",
+      "D_sql": "SELECT DISTINCT WRITESalias0.PAPERID FROM AUTHOR AS AUTHORalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" oren etzioni \" AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ORDER BY PAPERalias0.YEAR DESC ;",
+      "D_slots": {
+        "authorname0": "oren etzioni"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C04",
+      "question": "What is the paper about semantic image segmentation ?",
+      "A_sql": "SELECT PAPERalias0.TITLE FROM KEYPHRASE KEYPHRASEalias0 , PAPER PAPERalias0 , PAPERKEYPHRASE PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASEID = PAPERKEYPHRASEalias0.KEYPHRASEID AND KEYPHRASEalias0.KEYPHRASENAME = \" semantic image segmentation \" AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT PAPERalias0.PAPERID FROM KEYPHRASE AS KEYPHRASEalias0 , PAPER AS PAPERalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASENAME = \" semantic image segmentation \" AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "B_slots": {
+        "keyphrasename0": "semantic image segmentation"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C04",
+      "C_sql": "SELECT DISTINCT PAPERalias0.PAPERID FROM KEYPHRASE AS KEYPHRASEalias0 , PAPER AS PAPERalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASENAME = \" semantic image segmentation \" AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "C_slots": {
+        "keyphrasename0": "semantic image segmentation"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C04",
+      "D_sql": "SELECT DISTINCT PAPERalias0.PAPERID FROM KEYPHRASE AS KEYPHRASEalias0 , PAPER AS PAPERalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASENAME = \" semantic image segmentation \" AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "D_slots": {
+        "keyphrasename0": "semantic image segmentation"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C05",
+      "question": "list papers published by balakrishnan prabhakaran",
+      "A_sql": "SELECT PAPERalias0.TITLE FROM AUTHOR AUTHORalias0 , PAPER PAPERalias0 , WRITES WRITESalias0 WHERE AUTHORalias0.AUTHORID = WRITESalias0.AUTHORID AND AUTHORalias0.AUTHORNAME = \" balakrishnan prabhakaran \" AND PAPERalias0.PAPERID = WRITESalias0.PAPERID ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT PAPERalias0.PAPERID , PAPERalias0.YEAR FROM AUTHOR AS AUTHORalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" balakrishnan prabhakaran \" AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ;",
+      "B_slots": {
+        "authorname0": "balakrishnan prabhakaran"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C03",
+      "C_sql": "SELECT DISTINCT WRITESalias0.PAPERID FROM AUTHOR AS AUTHORalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" balakrishnan prabhakaran \" AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ORDER BY PAPERalias0.YEAR DESC ;",
+      "C_slots": {
+        "authorname0": "balakrishnan prabhakaran"
+      },
+      "C": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "C_pick_ok": false,
+      "D_sid": "C03",
+      "D_sql": "SELECT DISTINCT WRITESalias0.PAPERID FROM AUTHOR AS AUTHORalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" balakrishnan prabhakaran \" AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ORDER BY PAPERalias0.YEAR DESC ;",
+      "D_slots": {
+        "authorname0": "balakrishnan prabhakaran"
+      },
+      "D": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "D_pick_ok": false
+    },
+    {
+      "case": "C06",
+      "question": "datasets used for evaluating semantic parsing",
+      "A_sql": "SELECT DISTINCT DATASETalias0.DATASETID FROM DATASET DATASETalias0 , KEYPHRASE KEYPHRASEalias0 , PAPERDATASET PAPERDATASETalias0 , PAPERKEYPHRASE PAPERKEYPHRASEalias0 WHERE DATASETalias0.DATASETID = PAPERDATASETalias0.DATASETID AND KEYPHRASEalias0.KEYPHRASEID = PAPERKEYPHRASEalias0.KEYPHRASEID AND KEYPHRASEalias0.KEYPHRASENAME = \" semantic parsing \" AND PAPERDATASETalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT DATASETalias0.DATASETID FROM DATASET AS DATASETalias0 , KEYPHRASE AS KEYPHRASEalias0 , PAPERDATASET AS PAPERDATASETalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASENAME = \" semantic parsing \" AND PAPERDATASETalias0.DATASETID = DATASETalias0.DATASETID AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND PAPERKEYPHRASEalias0.PAPERID = PAPERDATASETalias0.PAPERID ;",
+      "B_slots": {
+        "keyphrasename0": "semantic parsing"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C06",
+      "C_sql": "SELECT DISTINCT DATASETalias0.DATASETID FROM DATASET AS DATASETalias0 , KEYPHRASE AS KEYPHRASEalias0 , PAPERDATASET AS PAPERDATASETalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASENAME = \" semantic parsing \" AND PAPERDATASETalias0.DATASETID = DATASETalias0.DATASETID AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND PAPERKEYPHRASEalias0.PAPERID = PAPERDATASETalias0.PAPERID ;",
+      "C_slots": {
+        "keyphrasename0": "semantic parsing"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C06",
+      "D_sql": "SELECT DISTINCT DATASETalias0.DATASETID FROM DATASET AS DATASETalias0 , KEYPHRASE AS KEYPHRASEalias0 , PAPERDATASET AS PAPERDATASETalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE KEYPHRASEalias0.KEYPHRASENAME = \" semantic parsing \" AND PAPERDATASETalias0.DATASETID = DATASETalias0.DATASETID AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND PAPERKEYPHRASEalias0.PAPERID = PAPERDATASETalias0.PAPERID ;",
+      "D_slots": {
+        "keyphrasename0": "semantic parsing"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C07",
+      "question": "how many citations does noah a smith have ?",
+      "A_sql": "SELECT COUNT(*) FROM AUTHOR AUTHORalias0 , CITE CITEalias0 , WRITES WRITESalias0 WHERE AUTHORalias0.AUTHORID = WRITESalias0.AUTHORID AND AUTHORalias0.AUTHORNAME = \" noah a smith \" AND CITEalias0.CITEDPAPERID = WRITESalias0.PAPERID ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT COUNT( CITEalias0.CITEDPAPERID ) FROM AUTHOR AS AUTHORalias0 , CITE AS CITEalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" noah a smith \" AND PAPERalias0.PAPERID = CITEalias0.CITEDPAPERID AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ;",
+      "B_slots": {
+        "authorname0": "noah a smith"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C07",
+      "C_sql": "SELECT DISTINCT COUNT( CITEalias0.CITEDPAPERID ) FROM AUTHOR AS AUTHORalias0 , CITE AS CITEalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" noah a smith \" AND PAPERalias0.PAPERID = CITEalias0.CITEDPAPERID AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ;",
+      "C_slots": {
+        "authorname0": "noah a smith"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C07",
+      "D_sql": "SELECT DISTINCT COUNT( CITEalias0.CITEDPAPERID ) FROM AUTHOR AS AUTHORalias0 , CITE AS CITEalias0 , PAPER AS PAPERalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" noah a smith \" AND PAPERalias0.PAPERID = CITEalias0.CITEDPAPERID AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERalias0.PAPERID ;",
+      "D_slots": {
+        "authorname0": "noah a smith"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C08",
+      "question": "most cited EMNLP 2010 papers",
+      "A_sql": "SELECT PAPERalias0.TITLE, COUNT(CITEalias0.CITINGPAPERID) AS CITATION_COUNT FROM CITE CITEalias0 , PAPER PAPERalias0 , VENUE VENUEalias0 WHERE CITEalias0.CITEDPAPERID = PAPERalias0.PAPERID AND PAPERalias0.VENUEID = VENUEalias0.VENUEID AND PAPERalias0.YEAR = 2010 AND VENUEalias0.VENUENAME = \" EMNLP \" GROUP BY PAPERalias0.PAPERID, PAPERalias0.TITLE ORDER BY CITATION_COUNT DESC ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT CITEalias0.CITEDPAPERID , COUNT( CITEalias0.CITEDPAPERID ) FROM CITE AS CITEalias0 , PAPER AS PAPERalias0 , VENUE AS VENUEalias0 WHERE PAPERalias0.PAPERID = CITEalias0.CITEDPAPERID AND PAPERalias0.YEAR = 2010 AND VENUEalias0.VENUEID = PAPERalias0.VENUEID AND VENUEalias0.VENUENAME = \" EMNLP \" GROUP BY CITEalias0.CITEDPAPERID ORDER BY COUNT( CITEalias0.CITEDPAPERID ) DESC ;",
+      "B_slots": {
+        "venuename0": "EMNLP",
+        "year0": 2010
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C08",
+      "C_sql": "SELECT DISTINCT CITEalias0.CITEDPAPERID , COUNT( CITEalias0.CITEDPAPERID ) FROM CITE AS CITEalias0 , PAPER AS PAPERalias0 , VENUE AS VENUEalias0 WHERE PAPERalias0.PAPERID = CITEalias0.CITEDPAPERID AND PAPERalias0.YEAR = 2010 AND VENUEalias0.VENUEID = PAPERalias0.VENUEID AND VENUEalias0.VENUENAME = \" EMNLP \" GROUP BY CITEalias0.CITEDPAPERID ORDER BY COUNT( CITEalias0.CITEDPAPERID ) DESC ;",
+      "C_slots": {
+        "venuename0": "EMNLP",
+        "year0": "2010"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C08",
+      "D_sql": "SELECT DISTINCT CITEalias0.CITEDPAPERID , COUNT( CITEalias0.CITEDPAPERID ) FROM CITE AS CITEalias0 , PAPER AS PAPERalias0 , VENUE AS VENUEalias0 WHERE PAPERalias0.PAPERID = CITEalias0.CITEDPAPERID AND PAPERalias0.YEAR = 2010 AND VENUEalias0.VENUEID = PAPERalias0.VENUEID AND VENUEalias0.VENUENAME = \" EMNLP \" GROUP BY CITEalias0.CITEDPAPERID ORDER BY COUNT( CITEalias0.CITEDPAPERID ) DESC ;",
+      "D_slots": {
+        "venuename0": "EMNLP",
+        "year0": "2010"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C09",
+      "question": "How many Learning Algorithm papers has Luke S Zettlemoyer written ?",
+      "A_sql": "SELECT COUNT(DISTINCT PAPERalias0.PAPERID) FROM AUTHOR AUTHORalias0 , KEYPHRASE KEYPHRASEalias0 , PAPER PAPERalias0 , PAPERKEYPHRASE PAPERKEYPHRASEalias0 , WRITES WRITESalias0 WHERE AUTHORalias0.AUTHORID = WRITESalias0.AUTHORID AND AUTHORalias0.AUTHORNAME = \" Luke S Zettlemoyer \" AND KEYPHRASEalias0.KEYPHRASEID = PAPERKEYPHRASEalias0.KEYPHRASEID AND KEYPHRASEalias0.KEYPHRASENAME = \" Learning Algorithm \" AND PAPERKEYPHRASEalias0.PAPERID = PAPERalias0.PAPERID AND PAPERalias0.PAPERID = WRITESalias0.PAPERID ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT COUNT( DISTINCT WRITESalias0.PAPERID ) FROM AUTHOR AS AUTHORalias0 , KEYPHRASE AS KEYPHRASEalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" Luke S Zettlemoyer \" AND KEYPHRASEalias0.KEYPHRASENAME = \" Learning Algorithm \" AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "B_slots": {
+        "authorname0": "Luke S Zettlemoyer",
+        "keyphrasename0": "Learning Algorithm"
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C09",
+      "C_sql": "SELECT DISTINCT COUNT( DISTINCT WRITESalias0.PAPERID ) FROM AUTHOR AS AUTHORalias0 , KEYPHRASE AS KEYPHRASEalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" Luke S Zettlemoyer \" AND KEYPHRASEalias0.KEYPHRASENAME = \" Learning Algorithm \" AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "C_slots": {
+        "authorname0": "Luke S Zettlemoyer",
+        "keyphrasename0": "Learning Algorithm"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C09",
+      "D_sql": "SELECT DISTINCT COUNT( DISTINCT WRITESalias0.PAPERID ) FROM AUTHOR AS AUTHORalias0 , KEYPHRASE AS KEYPHRASEalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 , WRITES AS WRITESalias0 WHERE AUTHORalias0.AUTHORNAME = \" Luke S Zettlemoyer \" AND KEYPHRASEalias0.KEYPHRASENAME = \" Learning Algorithm \" AND PAPERKEYPHRASEalias0.KEYPHRASEID = KEYPHRASEalias0.KEYPHRASEID AND WRITESalias0.AUTHORID = AUTHORalias0.AUTHORID AND WRITESalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID ;",
+      "D_slots": {
+        "authorname0": "Luke S Zettlemoyer",
+        "keyphrasename0": "Learning Algorithm"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    },
+    {
+      "case": "C10",
+      "question": "How many articles were published in the Cell journal in 2015 ?",
+      "A_sql": "SELECT COUNT(*) FROM JOURNAL JOURNALalias0 , PAPER PAPERalias0 WHERE JOURNALalias0.JOURNALID = PAPERalias0.JOURNALID AND JOURNALalias0.JOURNALNAME = \" Cell \" AND PAPERalias0.YEAR = 2015 ;",
+      "A": {
+        "skeleton": false,
+        "values": false,
+        "exact": false
+      },
+      "B_sql": "SELECT DISTINCT COUNT( PAPERalias0.PAPERID ) FROM JOURNAL AS JOURNALalias0 , PAPER AS PAPERalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE JOURNALalias0.JOURNALNAME = \" Cell \" AND PAPERalias0.JOURNALID = JOURNALalias0.JOURNALID AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID AND PAPERalias0.YEAR = 2015 ;",
+      "B_slots": {
+        "journalname0": "Cell",
+        "year0": 2015
+      },
+      "B": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_sid": "C10",
+      "C_sql": "SELECT DISTINCT COUNT( PAPERalias0.PAPERID ) FROM JOURNAL AS JOURNALalias0 , PAPER AS PAPERalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE JOURNALalias0.JOURNALNAME = \" Cell \" AND PAPERalias0.JOURNALID = JOURNALalias0.JOURNALID AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID AND PAPERalias0.YEAR = 2015 ;",
+      "C_slots": {
+        "journalname0": "Cell",
+        "year0": "2015"
+      },
+      "C": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "C_pick_ok": true,
+      "D_sid": "C10",
+      "D_sql": "SELECT DISTINCT COUNT( PAPERalias0.PAPERID ) FROM JOURNAL AS JOURNALalias0 , PAPER AS PAPERalias0 , PAPERKEYPHRASE AS PAPERKEYPHRASEalias0 WHERE JOURNALalias0.JOURNALNAME = \" Cell \" AND PAPERalias0.JOURNALID = JOURNALalias0.JOURNALID AND PAPERalias0.PAPERID = PAPERKEYPHRASEalias0.PAPERID AND PAPERalias0.YEAR = 2015 ;",
+      "D_slots": {
+        "journalname0": "Cell",
+        "year0": "2015"
+      },
+      "D": {
+        "skeleton": true,
+        "values": true,
+        "exact": true
+      },
+      "D_pick_ok": true
+    }
+  ]
+}

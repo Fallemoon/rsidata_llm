@@ -1,0 +1,29 @@
+{
+  "caseId": "C02",
+  "sql": {
+    "distinct": true,
+    "from": [
+      "VENUE"
+    ],
+    "select": [
+      {
+        "field": "VENUE.VENUEID"
+      }
+    ],
+    "where": [
+      {
+        "type": "compare",
+        "field": "VENUE.VENUENAME",
+        "op": "=",
+        "value": {
+          "kind": "string",
+          "slot": "venuename0"
+        }
+      }
+    ],
+    "groupBy": [],
+    "orderBy": []
+  },
+  "question": "What venues are for Neuroscience ?",
+  "notes": "单表。按机构名查会议/期刊。模板不可见类：基线候选里没有『单表 VENUE』这一形状。"
+}

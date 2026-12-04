@@ -1,0 +1,461 @@
+{
+  "id": "C07",
+  "distinct": true,
+  "question": "how many citations does noah a smith have ?",
+  "notes": "4 节点链 AUTHOR—WRITES—PAPER—CITE，计数 CITE.CITEDPAPERID。失败点是槽位（noah a smith 不能只剩 smith）。",
+  "elements": [
+    {
+      "id": "@com.horsecoder.scholar/AUTHOR",
+      "name": "作者",
+      "type": "model",
+      "color": "#95de64",
+      "x": 800,
+      "y": 60,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/AUTHOR",
+            "query": {
+              "distinct": true
+            },
+            "model": {
+              "module": "scholar",
+              "modelTitle": "作者",
+              "name": "AUTHOR",
+              "id": "@com.horsecoder.scholar/AUTHOR",
+              "pk": [
+                "AUTHORID"
+              ],
+              "fields": [
+                {
+                  "notes": "AUTHOR.AUTHORNAME",
+                  "name": "AUTHORNAME",
+                  "length": "200",
+                  "type": "String",
+                  "fieldTitle": "AUTHORNAME",
+                  "filterTypes": [
+                    "equal",
+                    "in"
+                  ],
+                  "filter": {
+                    "op": "=",
+                    "slot": "authorname0",
+                    "kind": "string"
+                  }
+                },
+                {
+                  "notes": "AUTHOR.AUTHORID",
+                  "name": "AUTHORID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "AUTHORID",
+                  "pk": true
+                }
+              ],
+              "order": "AUTHORID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/AUTHOR",
+              "modelId": "@com.horsecoder.scholar/AUTHOR",
+              "isCollapse": false,
+              "x": 800,
+              "y": 60
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "AUTHOR.AUTHORNAME",
+                  "name": "AUTHORNAME",
+                  "length": "200",
+                  "type": "String",
+                  "fieldTitle": "AUTHORNAME",
+                  "filterTypes": [
+                    "equal",
+                    "in"
+                  ],
+                  "filter": {
+                    "op": "=",
+                    "slot": "authorname0",
+                    "kind": "string"
+                  }
+                }
+              },
+              {
+                "field": {
+                  "notes": "AUTHOR.AUTHORID",
+                  "name": "AUTHORID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "AUTHORID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/WRITES",
+      "name": "写作",
+      "type": "model",
+      "color": "#5cdbd3",
+      "x": 800,
+      "y": 230,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/WRITES",
+            "query": {},
+            "model": {
+              "module": "scholar",
+              "modelTitle": "写作",
+              "name": "WRITES",
+              "id": "@com.horsecoder.scholar/WRITES",
+              "pk": [
+                "AUTHORID"
+              ],
+              "fields": [
+                {
+                  "notes": "WRITES.AUTHORID",
+                  "name": "AUTHORID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "AUTHORID",
+                  "pk": true
+                }
+              ],
+              "order": "AUTHORID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/WRITES",
+              "modelId": "@com.horsecoder.scholar/WRITES",
+              "isCollapse": false,
+              "x": 800,
+              "y": 230
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "WRITES.AUTHORID",
+                  "name": "AUTHORID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "AUTHORID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/PAPER",
+      "name": "论文",
+      "type": "model",
+      "color": "#ffa940",
+      "x": 800,
+      "y": 400,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPER",
+            "query": {},
+            "model": {
+              "module": "scholar",
+              "modelTitle": "论文",
+              "name": "PAPER",
+              "id": "@com.horsecoder.scholar/PAPER",
+              "pk": [
+                "PAPERID"
+              ],
+              "fields": [
+                {
+                  "notes": "PAPER.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "pk": true
+                }
+              ],
+              "order": "PAPERID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/PAPER",
+              "modelId": "@com.horsecoder.scholar/PAPER",
+              "isCollapse": false,
+              "x": 800,
+              "y": 400
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "PAPER.PAPERID",
+                  "name": "PAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "PAPERID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/CITE",
+      "name": "引用",
+      "type": "model",
+      "color": "#36cfc9",
+      "x": 800,
+      "y": 570,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "@com.horsecoder.scholar/CITE",
+            "query": {},
+            "model": {
+              "module": "scholar",
+              "modelTitle": "引用",
+              "name": "CITE",
+              "id": "@com.horsecoder.scholar/CITE",
+              "pk": [
+                "CITINGPAPERID"
+              ],
+              "fields": [
+                {
+                  "notes": "CITE.CITEDPAPERID",
+                  "name": "CITEDPAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "CITEDPAPERID",
+                  "agg": "COUNT"
+                },
+                {
+                  "notes": "CITE.CITINGPAPERID",
+                  "name": "CITINGPAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "CITINGPAPERID",
+                  "pk": true
+                }
+              ],
+              "order": "CITINGPAPERID desc"
+            },
+            "component": {
+              "id": "@com.horsecoder.scholar/CITE",
+              "modelId": "@com.horsecoder.scholar/CITE",
+              "isCollapse": false,
+              "x": 800,
+              "y": 570
+            },
+            "fields": [
+              {
+                "field": {
+                  "notes": "CITE.CITEDPAPERID",
+                  "name": "CITEDPAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "CITEDPAPERID",
+                  "agg": "COUNT"
+                }
+              },
+              {
+                "field": {
+                  "notes": "CITE.CITINGPAPERID",
+                  "name": "CITINGPAPERID",
+                  "length": "32",
+                  "type": "String",
+                  "fieldTitle": "CITINGPAPERID",
+                  "pk": true
+                }
+              }
+            ],
+            "familyId": "com.horsecoder.scholar",
+            "thirdParty": false,
+            "size": {
+              "width": 230,
+              "height": 110
+            }
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "@com.horsecoder.scholar/WRITES$AUTHOR$AUTHORID2$AUTHORID",
+      "name": "写作关联作者",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 915,
+          "y": 340
+        },
+        {
+          "x": 915,
+          "y": 60
+        }
+      ],
+      "fromElementId": "@com.horsecoder.scholar/WRITES",
+      "toElementId": "@com.horsecoder.scholar/AUTHOR",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.scholar/WRITES$AUTHOR$AUTHORID2$AUTHORID",
+            "relation": {
+              "relationType": "MANY2ONE",
+              "modelMainKey": [
+                "AUTHORID"
+              ],
+              "relationName": "WRITES_AUTHOR_AUTHORID",
+              "modelMainId": "@com.horsecoder.scholar/WRITES",
+              "modelRelatedKey": [
+                "AUTHORID"
+              ],
+              "modelRelatedId": "@com.horsecoder.scholar/AUTHOR",
+              "relationTitle": "写作的AUTHORID关联作者的AUTHORID",
+              "id": "@com.horsecoder.scholar/WRITES$AUTHOR$AUTHORID2$AUTHORID"
+            },
+            "link": {
+              "id": "@com.horsecoder.scholar/WRITES$AUTHOR$AUTHORID2$AUTHORID",
+              "relationId": "@com.horsecoder.scholar/WRITES$AUTHOR$AUTHORID2$AUTHORID",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/WRITES$PAPER$PAPERID2$PAPERID",
+      "name": "写作关联论文",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 915,
+          "y": 340
+        },
+        {
+          "x": 915,
+          "y": 400
+        }
+      ],
+      "fromElementId": "@com.horsecoder.scholar/WRITES",
+      "toElementId": "@com.horsecoder.scholar/PAPER",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.scholar/WRITES$PAPER$PAPERID2$PAPERID",
+            "relation": {
+              "relationType": "MANY2ONE",
+              "modelMainKey": [
+                "PAPERID"
+              ],
+              "relationName": "WRITES_PAPER_PAPERID",
+              "modelMainId": "@com.horsecoder.scholar/WRITES",
+              "modelRelatedKey": [
+                "PAPERID"
+              ],
+              "modelRelatedId": "@com.horsecoder.scholar/PAPER",
+              "relationTitle": "写作的PAPERID关联论文的PAPERID",
+              "id": "@com.horsecoder.scholar/WRITES$PAPER$PAPERID2$PAPERID"
+            },
+            "link": {
+              "id": "@com.horsecoder.scholar/WRITES$PAPER$PAPERID2$PAPERID",
+              "relationId": "@com.horsecoder.scholar/WRITES$PAPER$PAPERID2$PAPERID",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    },
+    {
+      "id": "@com.horsecoder.scholar/PAPER$CITE$PAPERID2$CITEDPAPERID",
+      "name": "论文关联引用",
+      "color": "#ffa940",
+      "type": "relation",
+      "points": [
+        {
+          "x": 915,
+          "y": 510
+        },
+        {
+          "x": 915,
+          "y": 570
+        }
+      ],
+      "fromElementId": "@com.horsecoder.scholar/PAPER",
+      "toElementId": "@com.horsecoder.scholar/CITE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "@com.horsecoder.scholar/PAPER$CITE$PAPERID2$CITEDPAPERID",
+            "relation": {
+              "relationType": "ONE2MANY",
+              "modelMainKey": [
+                "PAPERID"
+              ],
+              "relationName": "PAPER_CITE_PAPERID",
+              "modelMainId": "@com.horsecoder.scholar/PAPER",
+              "modelRelatedKey": [
+                "CITEDPAPERID"
+              ],
+              "modelRelatedId": "@com.horsecoder.scholar/CITE",
+              "relationTitle": "论文的PAPERID关联引用的CITEDPAPERID",
+              "id": "@com.horsecoder.scholar/PAPER$CITE$PAPERID2$CITEDPAPERID"
+            },
+            "link": {
+              "id": "@com.horsecoder.scholar/PAPER$CITE$PAPERID2$CITEDPAPERID",
+              "relationId": "@com.horsecoder.scholar/PAPER$CITE$PAPERID2$CITEDPAPERID",
+              "color": "#ffa940",
+              "points": []
+            },
+            "thirdParty": false
+          }
+        }
+      }
+    }
+  ]
+}
