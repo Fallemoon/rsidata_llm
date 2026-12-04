@@ -12,7 +12,9 @@
 把 LLM 的任务从「写 SQL」降级成「填洞 / 选菜单」，
 **错误类型从 6 类塌缩到 1~2 类** —— 这才是可工程化的关键。
 
-完整分析见 **[scholar/SCHOLAR_LLM_INTERVENTION_REPORT.md](scholar/SCHOLAR_LLM_INTERVENTION_REPORT.md)**。
+完整分析见 **[scholar/SCHOLAR_LLM_INTERVENTION_REPORT.md](scholar/SCHOLAR_LLM_INTERVENTION_REPORT.md)**；
+任务与验收标准、可验证证据、完成程度、过程问题台账见
+**[scholar/SCHOLAR_LLM_ACCEPTANCE_REPORT.md](scholar/SCHOLAR_LLM_ACCEPTANCE_REPORT.md)**。
 
 ## 核心图示
 
@@ -34,7 +36,8 @@
 ```
 scholar_failure_cases.md                    输入：10 个失败案例（含 gold / 基线输出）
 scholar/
-  SCHOLAR_LLM_INTERVENTION_REPORT.md        ★ 本仓库主文档：干预实验报告
+  SCHOLAR_LLM_INTERVENTION_REPORT.md        ★ 干预实验报告（分析细节）
+  SCHOLAR_LLM_ACCEPTANCE_REPORT.md          ★ 验收报告（任务/证据/完成度/问题台账）
   SCHOLAR_10_REPORT.md                      上一阶段：10 例逐字符修复报告（同一把尺子）
   exp_structure_constraint.py               ★ 四条件实验（40 次 LLM 调用）
   analyze_intervention.py                   A 的失败类型分布 + 各条件接近度
