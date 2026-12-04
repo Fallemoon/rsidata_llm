@@ -1,0 +1,22 @@
+# 依赖与构建产物
+node_modules/
+.next/
+target/
+.cache/
+.turbo/
+
+# 实验产物：只保留原始响应作为证据
+scholar/out/*
+!scholar/out/llm_intervention.json
+
+# 密钥（只保留 key.example.json）
+projects/*/core-integration/src/main/resources/gpt-key/key.json
+projects/*/core-integration/src/main/resources/gpt-key/key-cot.json
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统
+.DS_Store
+Thumbs.db
